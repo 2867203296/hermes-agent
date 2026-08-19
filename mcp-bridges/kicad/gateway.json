@@ -1,0 +1,12 @@
+{
+  "name": "KiCad MCP Bridge",
+  "version": "1.0.0",
+  "description": "AI Agent → KiCad 完整 EDA 流水线：原理图→PCB→Gerber→BOM (27 工具)",
+  "servers": {
+    "kicad": {
+      "command": "D:/sofeware/python/cpython-3.11-windows-x86_64-none/python.exe",
+      "args": ["D:/Hermes/kicad-mcp-bridge/server.py"],
+      "transport": "stdio"
+    }
+  }
+}

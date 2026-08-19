@@ -1,0 +1,50 @@
+{
+  "name": "USB 转串口模块 (CH340G)",
+  "description": "CH340G USB-UART 转换器，3.3V/5V 双电平输出，含 RTS/DTR 自动下载",
+  "version": "1.0",
+  "board": {
+    "width": 20,
+    "height": 18,
+    "layers": 2
+  },
+  "components": [
+    {"reference": "U1", "library": "Package_SO", "footprint": "SOIC-16W_7.5x10.3mm_P1.27mm", "value": "CH340G", "x": 10, "y": 10, "side": "F", "rotation": 0},
+    {"reference": "C1", "library": "Capacitor_SMD", "footprint": "C_0805_2012Metric", "value": "100nF", "x": 4, "y": 4, "side": "F", "rotation": 0},
+    {"reference": "C2", "library": "Capacitor_SMD", "footprint": "C_0805_2012Metric", "value": "100nF", "x": 4, "y": 8, "side": "F", "rotation": 0},
+    {"reference": "C3", "library": "Capacitor_SMD", "footprint": "C_0805_2012Metric", "value": "10uF", "x": 4, "y": 12, "side": "F", "rotation": 0},
+    {"reference": "R1", "library": "Resistor_SMD", "footprint": "R_0805_2012Metric", "value": "1k", "x": 16, "y": 4, "side": "F", "rotation": 0},
+    {"reference": "R2", "library": "Resistor_SMD", "footprint": "R_0805_2012Metric", "value": "1k", "x": 16, "y": 8, "side": "F", "rotation": 0},
+    {"reference": "R3", "library": "Resistor_SMD", "footprint": "R_0805_2012Metric", "value": "10k", "x": 16, "y": 12, "side": "F", "rotation": 0},
+    {"reference": "D1", "library": "LED_SMD", "footprint": "LED_0805_2012Metric", "value": "TX", "x": 16, "y": 16, "side": "F", "rotation": 0},
+    {"reference": "D2", "library": "LED_SMD", "footprint": "LED_0805_2012Metric", "value": "RX", "x": 18, "y": 16, "side": "F", "rotation": 0},
+    {"reference": "Y1", "library": "Crystal", "footprint": "Crystal_SMD_5032-2Pin_5.0x3.2mm", "value": "12MHz", "x": 10, "y": 4, "side": "F", "rotation": 0},
+    {"reference": "J1", "library": "Connector_USB", "footprint": "USB_Micro-B_Molex-105017-0001", "value": "USB", "x": 4, "y": 16, "side": "F", "rotation": 0},
+    {"reference": "J2", "library": "Connector_PinHeader_2.54mm", "footprint": "PinHeader_1x06_P2.54mm_Vertical", "value": "UART", "x": 14, "y": 2, "side": "F", "rotation": 0}
+  ],
+  "connections": [
+    {"from": "U1", "from_pad": "4", "to": "C1", "to_pad": "1", "net": "VCC"},
+    {"from": "U1", "from_pad": "16", "to": "C2", "to_pad": "1", "net": "VCC"},
+    {"from": "U1", "from_pad": "5", "to": "J2", "to_pad": "1", "net": "TXD"},
+    {"from": "U1", "from_pad": "6", "to": "J2", "to_pad": "2", "net": "RXD"},
+    {"from": "U1", "from_pad": "7", "to": "J1", "to_pad": "3", "net": "UD+"},
+    {"from": "U1", "from_pad": "8", "to": "J1", "to_pad": "2", "net": "UD-"},
+    {"from": "U1", "from_pad": "9", "to": "Y1", "to_pad": "1", "net": "XI"},
+    {"from": "U1", "from_pad": "10", "to": "Y1", "to_pad": "2", "net": "XO"},
+    {"from": "U1", "from_pad": "13", "to": "J2", "to_pad": "3", "net": "DTR"},
+    {"from": "U1", "from_pad": "14", "to": "J2", "to_pad": "4", "net": "RTS"},
+    {"from": "U1", "from_pad": "4", "to": "J2", "to_pad": "5", "net": "+3V3"},
+    {"from": "U1", "from_pad": "1", "to": "J1", "to_pad": "1", "net": "VBUS"},
+    {"from": "D1", "from_pad": "1", "to": "R1", "to_pad": "1", "net": "LED_TX"},
+    {"from": "R1", "from_pad": "2", "to": "U1", "to_pad": "5", "net": "TXD"},
+    {"from": "D2", "from_pad": "1", "to": "R2", "to_pad": "1", "net": "LED_RX"},
+    {"from": "R2", "from_pad": "2", "to": "U1", "to_pad": "6", "net": "RXD"},
+    {"from": "C3", "from_pad": "1", "to": "U1", "to_pad": "4", "net": "VCC"},
+    {"from": "R3", "from_pad": "1", "to": "U1", "to_pad": "3", "net": "V3"}
+  ],
+  "zones": [
+    {"net": "GND", "layer": "B.Cu", "x": 0, "y": 0, "width": 20, "height": 18}
+  ],
+  "net_classes": [
+    {"name": "USB", "track_width": 0.3, "clearance": 0.2}
+  ]
+}

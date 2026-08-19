@@ -1,0 +1,61 @@
+{
+  "name": "Arduino Nano 兼容板",
+  "description": "ATmega328P Arduino Nano 兼容板，含 USB-UART/复位/电源/IO 引出",
+  "version": "1.0",
+  "board": {
+    "width": 45,
+    "height": 20,
+    "layers": 2
+  },
+  "components": [
+    {"reference": "U1", "library": "Package_QFP", "footprint": "TQFP-32_7x7mm_P0.8mm", "value": "ATmega328P-AU", "x": 22, "y": 10, "side": "F", "rotation": 0},
+    {"reference": "U2", "library": "Package_SO", "footprint": "SOIC-16W_7.5x10.3mm_P1.27mm", "value": "CH340G", "x": 6, "y": 6, "side": "F", "rotation": 0},
+    {"reference": "U3", "library": "Package_TO_SOT_SMD", "footprint": "SOT-223-3_TabPin2", "value": "AMS1117-5.0", "x": 38, "y": 14, "side": "F", "rotation": 0},
+    {"reference": "C1", "library": "Capacitor_SMD", "footprint": "C_0805_2012Metric", "value": "10uF", "x": 2, "y": 2, "side": "F", "rotation": 0},
+    {"reference": "C2", "library": "Capacitor_SMD", "footprint": "C_0805_2012Metric", "value": "10uF", "x": 6, "y": 2, "side": "F", "rotation": 0},
+    {"reference": "C3", "library": "Capacitor_SMD", "footprint": "C_0805_2012Metric", "value": "100nF", "x": 16, "y": 2, "side": "F", "rotation": 0},
+    {"reference": "C4", "library": "Capacitor_SMD", "footprint": "C_0805_2012Metric", "value": "100nF", "x": 20, "y": 2, "side": "F", "rotation": 0},
+    {"reference": "C5", "library": "Capacitor_SMD", "footprint": "C_0805_2012Metric", "value": "100nF", "x": 24, "y": 2, "side": "F", "rotation": 0},
+    {"reference": "C6", "library": "Capacitor_SMD", "footprint": "C_0805_2012Metric", "value": "100nF", "x": 36, "y": 2, "side": "F", "rotation": 0},
+    {"reference": "C7", "library": "Capacitor_SMD", "footprint": "C_0805_2012Metric", "value": "100nF", "x": 40, "y": 2, "side": "F", "rotation": 0},
+    {"reference": "C8", "library": "Capacitor_SMD", "footprint": "C_0805_2012Metric", "value": "100nF", "x": 28, "y": 16, "side": "F", "rotation": 0},
+    {"reference": "C9", "library": "Capacitor_SMD", "footprint": "C_0805_2012Metric", "value": "100nF", "x": 32, "y": 16, "side": "F", "rotation": 0},
+    {"reference": "R1", "library": "Resistor_SMD", "footprint": "R_0805_2012Metric", "value": "10k", "x": 42, "y": 8, "side": "F", "rotation": 0},
+    {"reference": "R2", "library": "Resistor_SMD", "footprint": "R_0805_2012Metric", "value": "1k", "x": 2, "y": 12, "side": "F", "rotation": 0},
+    {"reference": "R3", "library": "Resistor_SMD", "footprint": "R_0805_2012Metric", "value": "1k", "x": 2, "y": 16, "side": "F", "rotation": 0},
+    {"reference": "SW1", "library": "Button_Switch_SMD", "footprint": "SW_Push_1P1T_NO_CK_KMR2", "value": "RESET", "x": 42, "y": 4, "side": "F", "rotation": 0},
+    {"reference": "D1", "library": "LED_SMD", "footprint": "LED_0805_2012Metric", "value": "PWR", "x": 38, "y": 8, "side": "F", "rotation": 0},
+    {"reference": "D2", "library": "LED_SMD", "footprint": "LED_0805_2012Metric", "value": "L", "x": 42, "y": 12, "side": "F", "rotation": 0},
+    {"reference": "Y1", "library": "Crystal", "footprint": "Crystal_SMD_5032-2Pin_5.0x3.2mm", "value": "16MHz", "x": 28, "y": 8, "side": "F", "rotation": 0},
+    {"reference": "J1", "library": "Connector_PinHeader_2.54mm", "footprint": "PinHeader_1x15_P2.54mm_Vertical", "value": "DIGITAL", "x": 44, "y": 2, "side": "F", "rotation": 0},
+    {"reference": "J2", "library": "Connector_PinHeader_2.54mm", "footprint": "PinHeader_1x08_P2.54mm_Vertical", "value": "ANALOG", "x": 44, "y": 18, "side": "F", "rotation": 0},
+    {"reference": "J3", "library": "Connector_USB", "footprint": "USB_Micro-B_Molex-105017-0001", "value": "USB", "x": 2, "y": 18, "side": "F", "rotation": 0}
+  ],
+  "connections": [
+    {"from": "U1", "from_pad": "4", "to": "J1", "to_pad": "1", "net": "D0_RX"},
+    {"from": "U1", "from_pad": "5", "to": "J1", "to_pad": "2", "net": "D1_TX"},
+    {"from": "U1", "from_pad": "7", "to": "C8", "to_pad": "1", "net": "VCC"},
+    {"from": "U1", "from_pad": "8", "to": "C9", "to_pad": "1", "net": "VCC"},
+    {"from": "U1", "from_pad": "9", "to": "Y1", "to_pad": "1", "net": "XTAL1"},
+    {"from": "U1", "from_pad": "10", "to": "Y1", "to_pad": "2", "net": "XTAL2"},
+    {"from": "U1", "from_pad": "1", "to": "R1", "to_pad": "1", "net": "RESET"},
+    {"from": "R1", "from_pad": "2", "to": "U3", "to_pad": "2", "net": "+5V"},
+    {"from": "SW1", "from_pad": "1", "to": "U1", "to_pad": "1", "net": "RESET"},
+    {"from": "SW1", "from_pad": "2", "to": "C3", "to_pad": "1", "net": "RESET"},
+    {"from": "U2", "from_pad": "7", "to": "U1", "to_pad": "5", "net": "D1_TX"},
+    {"from": "U2", "from_pad": "6", "to": "U1", "to_pad": "4", "net": "D0_RX"},
+    {"from": "U3", "from_pad": "1", "to": "J3", "to_pad": "1", "net": "VUSB"},
+    {"from": "U3", "from_pad": "2", "to": "C6", "to_pad": "1", "net": "+5V"},
+    {"from": "U3", "from_pad": "2", "to": "C7", "to_pad": "1", "net": "+5V"},
+    {"from": "D1", "from_pad": "1", "to": "R2", "to_pad": "1", "net": "LED_PWR"},
+    {"from": "R2", "from_pad": "2", "to": "U3", "to_pad": "2", "net": "+5V"},
+    {"from": "D2", "from_pad": "1", "to": "R3", "to_pad": "1", "net": "LED_L"},
+    {"from": "R3", "from_pad": "2", "to": "U1", "to_pad": "19", "net": "D13"}
+  ],
+  "zones": [
+    {"net": "GND", "layer": "B.Cu", "x": 0, "y": 0, "width": 45, "height": 20}
+  ],
+  "net_classes": [
+    {"name": "Power", "track_width": 0.4, "clearance": 0.3}
+  ]
+}

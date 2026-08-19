@@ -1,0 +1,10 @@
+{
+  "name": "vfd_normal",
+  "description": "变频器正常模式",
+  "parameters": {
+    "FREQUENCY_CMD": 50.0,
+    "RUN_CMD": 1
+  },
+  "created": "2026-07-27 21:25:24",
+  "updated": "2026-07-27 21:25:24"
+}

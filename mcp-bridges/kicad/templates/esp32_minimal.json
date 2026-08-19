@@ -1,0 +1,68 @@
+{
+  "name": "ESP32-WROOM-32 最小系统",
+  "description": "ESP32 双模 Wi-Fi/BLE 开发板最小电路，含 USB-UART/自动下载/电源",
+  "version": "1.0",
+  "board": {
+    "width": 55,
+    "height": 40,
+    "layers": 2
+  },
+  "components": [
+    {"reference": "U1", "library": "RF_Module", "footprint": "ESP32-WROOM-32", "value": "ESP32-WROOM-32", "x": 28, "y": 22, "side": "F", "rotation": 0},
+    {"reference": "U2", "library": "Package_TO_SOT_SMD", "footprint": "SOT-223-3_TabPin2", "value": "AMS1117-3.3", "x": 8, "y": 32, "side": "F", "rotation": 0},
+    {"reference": "U3", "library": "Package_SO", "footprint": "SOIC-16W_7.5x10.3mm_P1.27mm", "value": "CH340G", "x": 8, "y": 10, "side": "F", "rotation": 0},
+    {"reference": "C1", "library": "Capacitor_SMD", "footprint": "C_0805_2012Metric", "value": "10uF", "x": 4, "y": 28, "side": "F", "rotation": 0},
+    {"reference": "C2", "library": "Capacitor_SMD", "footprint": "C_0805_2012Metric", "value": "10uF", "x": 12, "y": 28, "side": "F", "rotation": 0},
+    {"reference": "C3", "library": "Capacitor_SMD", "footprint": "C_0805_2012Metric", "value": "100nF", "x": 22, "y": 6, "side": "F", "rotation": 0},
+    {"reference": "C4", "library": "Capacitor_SMD", "footprint": "C_0805_2012Metric", "value": "100nF", "x": 22, "y": 10, "side": "F", "rotation": 0},
+    {"reference": "C5", "library": "Capacitor_SMD", "footprint": "C_0805_2012Metric", "value": "100nF", "x": 22, "y": 14, "side": "F", "rotation": 0},
+    {"reference": "C6", "library": "Capacitor_SMD", "footprint": "C_0805_2012Metric", "value": "100nF", "x": 34, "y": 6, "side": "F", "rotation": 0},
+    {"reference": "C7", "library": "Capacitor_SMD", "footprint": "C_0805_2012Metric", "value": "22uF", "x": 28, "y": 6, "side": "F", "rotation": 0},
+    {"reference": "R1", "library": "Resistor_SMD", "footprint": "R_0805_2012Metric", "value": "10k", "x": 46, "y": 12, "side": "F", "rotation": 0},
+    {"reference": "R2", "library": "Resistor_SMD", "footprint": "R_0805_2012Metric", "value": "10k", "x": 46, "y": 16, "side": "F", "rotation": 0},
+    {"reference": "R3", "library": "Resistor_SMD", "footprint": "R_0805_2012Metric", "value": "10k", "x": 46, "y": 20, "side": "F", "rotation": 0},
+    {"reference": "R4", "library": "Resistor_SMD", "footprint": "R_0805_2012Metric", "value": "1k", "x": 8, "y": 6, "side": "F", "rotation": 0},
+    {"reference": "R5", "library": "Resistor_SMD", "footprint": "R_0805_2012Metric", "value": "1k", "x": 12, "y": 6, "side": "F", "rotation": 0},
+    {"reference": "R6", "library": "Resistor_SMD", "footprint": "R_0805_2012Metric", "value": "1k", "x": 4, "y": 12, "side": "F", "rotation": 0},
+    {"reference": "R7", "library": "Resistor_SMD", "footprint": "R_0805_2012Metric", "value": "1k", "x": 4, "y": 16, "side": "F", "rotation": 0},
+    {"reference": "SW1", "library": "Button_Switch_SMD", "footprint": "SW_Push_1P1T_NO_CK_KMR2", "value": "EN", "x": 46, "y": 8, "side": "F", "rotation": 0},
+    {"reference": "SW2", "library": "Button_Switch_SMD", "footprint": "SW_Push_1P1T_NO_CK_KMR2", "value": "IO0", "x": 48, "y": 28, "side": "F", "rotation": 0},
+    {"reference": "D1", "library": "LED_SMD", "footprint": "LED_0805_2012Metric", "value": "PWR", "x": 4, "y": 20, "side": "F", "rotation": 0},
+    {"reference": "D2", "library": "LED_SMD", "footprint": "LED_0805_2012Metric", "value": "TX", "x": 8, "y": 20, "side": "F", "rotation": 0},
+    {"reference": "J1", "library": "Connector_PinHeader_2.54mm", "footprint": "PinHeader_1x04_P2.54mm_Vertical", "value": "UART0", "x": 52, "y": 10, "side": "F", "rotation": 0},
+    {"reference": "J2", "library": "Connector_PinHeader_2.54mm", "footprint": "PinHeader_1x06_P2.54mm_Vertical", "value": "GPIO", "x": 52, "y": 24, "side": "F", "rotation": 0},
+    {"reference": "J3", "library": "Connector_USB", "footprint": "USB_Micro-B_Molex-105017-0001", "value": "USB", "x": 4, "y": 36, "side": "F", "rotation": 0}
+  ],
+  "connections": [
+    {"from": "U1", "from_pad": "1", "to": "C7", "to_pad": "1", "net": "+3V3"},
+    {"from": "U1", "from_pad": "3", "to": "SW1", "to_pad": "1", "net": "EN"},
+    {"from": "U1", "from_pad": "25", "to": "J2", "to_pad": "1", "net": "IO0"},
+    {"from": "U1", "from_pad": "34", "to": "J1", "to_pad": "1", "net": "TXD0"},
+    {"from": "U1", "from_pad": "35", "to": "J1", "to_pad": "2", "net": "RXD0"},
+    {"from": "U2", "from_pad": "2", "to": "U1", "to_pad": "1", "net": "+3V3"},
+    {"from": "U2", "from_pad": "1", "to": "J3", "to_pad": "1", "net": "VUSB"},
+    {"from": "U2", "from_pad": "2", "to": "C1", "to_pad": "1", "net": "+3V3"},
+    {"from": "U2", "from_pad": "2", "to": "C2", "to_pad": "1", "net": "+3V3"},
+    {"from": "C3", "from_pad": "1", "to": "U3", "to_pad": "4", "net": "VCC"},
+    {"from": "C4", "from_pad": "1", "to": "U3", "to_pad": "4", "net": "VCC"},
+    {"from": "C5", "from_pad": "1", "to": "U3", "to_pad": "16", "net": "VCC"},
+    {"from": "C6", "from_pad": "1", "to": "U1", "to_pad": "1", "net": "+3V3"},
+    {"from": "U3", "from_pad": "7", "to": "U1", "from_pad": "34", "net": "TXD0"},
+    {"from": "U3", "from_pad": "6", "to": "U1", "from_pad": "35", "net": "RXD0"},
+    {"from": "SW1", "from_pad": "2", "to": "R1", "to_pad": "1", "net": "EN_PU"},
+    {"from": "R1", "from_pad": "2", "to": "U2", "to_pad": "2", "net": "+3V3"},
+    {"from": "SW2", "from_pad": "1", "to": "U1", "to_pad": "25", "net": "IO0"},
+    {"from": "SW2", "from_pad": "2", "to": "R2", "to_pad": "1", "net": "IO0_PU"},
+    {"from": "R2", "from_pad": "2", "to": "U2", "to_pad": "2", "net": "+3V3"},
+    {"from": "D1", "from_pad": "1", "to": "R3", "to_pad": "1", "net": "LED_PWR"},
+    {"from": "R3", "from_pad": "2", "to": "U2", "to_pad": "2", "net": "+3V3"},
+    {"from": "D2", "from_pad": "1", "to": "R4", "to_pad": "1", "net": "LED_TX"},
+    {"from": "R4", "from_pad": "2", "to": "U3", "to_pad": "7", "net": "TXD0"}
+  ],
+  "zones": [
+    {"net": "GND", "layer": "B.Cu", "x": 0, "y": 0, "width": 55, "height": 40}
+  ],
+  "net_classes": [
+    {"name": "Power", "track_width": 0.5, "clearance": 0.3}
+  ]
+}

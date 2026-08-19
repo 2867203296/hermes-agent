@@ -1,0 +1,11 @@
+{
+  "name": "vfd_stop",
+  "description": "变频器停机",
+  "parameters": {
+    "FREQUENCY_CMD": 0,
+    "RUN_CMD": 0,
+    "STOP_CMD": 1
+  },
+  "created": "2026-07-27 21:25:24",
+  "updated": "2026-07-27 21:25:24"
+}

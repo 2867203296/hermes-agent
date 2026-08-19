@@ -1,0 +1,10 @@
+{
+  "name": "vfd_low_speed",
+  "description": "变频器低速模式",
+  "parameters": {
+    "FREQUENCY_CMD": 15.0,
+    "RUN_CMD": 1
+  },
+  "created": "2026-07-27 21:25:24",
+  "updated": "2026-07-27 21:25:24"
+}

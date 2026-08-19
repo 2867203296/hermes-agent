@@ -1,0 +1,62 @@
+{
+  "version": "1.1.0",
+  "description": "Hooks configuration for Hermes Agent. Windows: use absolute Python path (uv python find) instead of bare 'python'. See references/windows-python-setup.md.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "name": "safety-shield-check",
+        "command": "D:/sofeware/python/cpython-3.11-windows-x86_64-none/python.exe D:/Hermes/safety_shield/shield.py check",
+        "timeout": 3,
+        "tools": [
+          "terminal",
+          "write_file",
+          "patch",
+          "read_file",
+          "search_files",
+          "mcp_gateway_gateway_invoke",
+          "delegate_task",
+          "execute_code"
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "name": "safety-shield-learn",
+        "command": "D:/sofeware/python/cpython-3.11-windows-x86_64-none/python.exe D:/Hermes/safety_shield/shield.py learn",
+        "timeout": 3,
+        "tools": [
+          "terminal",
+          "mcp_gateway_gateway_invoke",
+          "delegate_task",
+          "execute_code"
+        ]
+      },
+      {
+        "name": "auto-track-dashboard",
+        "command": "D:/Hermes/hermes-agent/.venv/Scripts/python.exe D:/Hermes/hooks/post_track.py",
+        "timeout": 10,
+        "tools": [
+          "skill_view",
+          "skill_manage",
+          "skills_list",
+          "write_file",
+          "patch",
+          "terminal",
+          "read_file",
+          "search_files",
+          "delegate_task",
+          "execute_code",
+          "memory",
+          "vision_analyze",
+          "text_to_speech",
+          "session_search",
+          "cronjob",
+          "clarify",
+          "process",
+          "todo",
+          "mcp_gateway_gateway_invoke"
+        ]
+      }
+    ]
+  }
+}

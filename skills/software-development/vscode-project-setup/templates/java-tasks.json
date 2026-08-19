@@ -1,0 +1,12 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Java: 编译运行",
+            "type": "shell",
+            "command": "D:\\sofeware\\java\\bin\\javac.exe \"${file}\" && D:\\sofeware\\java\\bin\\java.exe -cp \"${fileDirname}\" \"${fileBasenameNoExtension}\"",
+            "group": { "kind": "build", "isDefault": true },
+            "presentation": { "reveal": "always", "panel": "dedicated" }
+        }
+    ]
+}

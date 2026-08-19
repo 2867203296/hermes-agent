@@ -1,0 +1,12 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Python: 运行",
+            "type": "shell",
+            "command": "D:\\sofeware\\python\\cpython-3.11-windows-x86_64-none\\python.exe \"${file}\"",
+            "group": { "kind": "build", "isDefault": true },
+            "presentation": { "reveal": "always", "panel": "dedicated" }
+        }
+    ]
+}
